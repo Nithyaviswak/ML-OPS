@@ -1,0 +1,55 @@
+/* Glassmorphism styles for iOS-inspired UI */
+
+:root {
+  /* Glassmorphism colors */
+  --glass-bg-light: rgba(255, 255, 255, 0.7);
+  --glass-bg-dark: rgba(30, 30, 30, 0.7);
+  --glass-border-light: rgba(255, 255, 255, 0.18);
+  --glass-border-dark: rgba(255, 255, 255, 0.1);
+  --glass-shadow-light: 0 8px 32px rgba(0, 0, 0, 0.1);
+  --glass-shadow-dark: 0 8px 32px rgba(0, 0, 0, 0.4);
+  
+  /* AI accent colors */
+  --ai-blue: oklch(0.6 0.25 250);
+  --ai-purple: oklch(0.55 0.25 280);
+  --ai-gradient: linear-gradient(135deg, var(--ai-blue) 0%, var(--ai-purple) 100%);
+  
+  /* Status colors */
+  --status-success: oklch(0.65 0.2 145);
+  --status-warning: oklch(0.75 0.2 85);
+  --status-error: oklch(0.65 0.25 25);
+  --status-info: oklch(0.6 0.25 250);
+}
+
+.dark {
+  --glass-bg: var(--glass-bg-dark);
+  --glass-border: var(--glass-border-dark);
+  --glass-shadow: var(--glass-shadow-dark);
+  --background: #0a0a0a;
+}
+
+:root:not(.dark) {
+  --glass-bg: var(--glass-bg-light);
+  --glass-border: var(--glass-border-light);
+  --glass-shadow: var(--glass-shadow-light);
+  --background: #f5f5f7;
+}
+
+/* Glass card base styles */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+/* Smooth transitions for theme switching */
+* {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+/* Remove transition from motion elements to avoid conflicts */
+[data-motion] {
+  transition: none !important;
+}
