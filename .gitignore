@@ -1,0 +1,48 @@
+# Virtual Environments
+venv/
+.venv/
+env/
+python_venv/
+backend/venv/
+ml/venv/
+
+# Node modules
+node_modules/
+frontend/node_modules/
+
+# Production builds
+dist/
+frontend/dist/
+build/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# MLflow
+ml/artifacts/
+ml/mlruns/
+backend/mlflow.db
+mlflow.db
+
+# Sensitive files
+.env
+.env.local
+.env.production
+.openai_api_key
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Large data files
+*.csv
+*.parquet
+*.pkl
+*.h5
+*.joblib
+*.model
+*.weights
+*.pt
+*.pth
