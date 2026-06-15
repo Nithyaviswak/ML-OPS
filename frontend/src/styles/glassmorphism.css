@@ -1,13 +1,18 @@
 /* Glassmorphism styles for iOS-inspired UI */
 
 :root {
-  /* Glassmorphism colors - Darker & More Translucent */
-  --glass-bg-light: rgba(255, 255, 255, 0.4);
+  /* Glassmorphism colors */
+  --glass-bg-light: rgba(255, 255, 255, 0.55);
   --glass-bg-dark: rgba(20, 20, 25, 0.4);
-  --glass-border-light: rgba(255, 255, 255, 0.3);
+  --glass-border-light: rgba(0, 0, 0, 0.07);
   --glass-border-dark: rgba(255, 255, 255, 0.08);
-  --glass-shadow-light: 0 8px 32px rgba(0, 0, 0, 0.05);
+  --glass-shadow-light: 0 8px 32px rgba(0, 0, 0, 0.07);
   --glass-shadow-dark: 0 12px 64px rgba(0, 0, 0, 0.6);
+
+  /* Default to light mode */
+  --glass-bg: var(--glass-bg-light);
+  --glass-border: var(--glass-border-light);
+  --glass-shadow: var(--glass-shadow-light);
   
   /* AI accent colors */
   --ai-blue: #2563eb;
@@ -35,6 +40,7 @@
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
   border-radius: 24px;
+  transition: all 0.3s ease;
 }
 
 /* Custom Glass Scrollbar */
@@ -48,14 +54,13 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(128, 128, 128, 0.2);
   backdrop-filter: blur(10px);
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(128, 128, 128, 0.35);
 }
 
 /* Atmospheric Glow Background */
@@ -85,7 +90,22 @@
   transition: all 0.3s ease;
 }
 
-.glass-pill:hover {
-  background: rgba(255, 255, 255, 0.1);
-  transform: translateY(-2px);
+/* Gradient text utility */
+.gradient-text {
+  background: var(--ai-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Subtle shimmer animation for loading states */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, transparent 25%, rgba(255,255,255,0.1) 50%, transparent 75%);
+  background-size: 200% auto;
+  animation: shimmer 1.5s linear infinite;
 }

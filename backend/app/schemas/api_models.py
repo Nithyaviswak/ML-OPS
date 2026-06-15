@@ -17,6 +17,8 @@ class PredictionResponse(BaseModel):
     prediction: int
     probability: float
     status: str
+    risk_level: Optional[str] = "UNKNOWN"
+    recommendation: Optional[str] = None
 
 class MetricItem(BaseModel):
     accuracy: float
@@ -39,3 +41,11 @@ class DriftSummary(BaseModel):
     number_of_drifted_features: int
     share_of_drifted_features: float
     dataset_drift: bool
+
+class HealthResponse(BaseModel):
+    status: str
+    version: str
+    timestamp: float
+    uptime_seconds: Optional[float] = None
+    services: Dict[str, str]
+

@@ -5,20 +5,28 @@ interface GlassCardProps {
   className?: string;
   hover?: boolean;
   title?: string;
+  action?: React.ReactNode;
 }
 
-export function GlassCard({ children, className = '', hover = false, title }: GlassCardProps) {
+export function GlassCard({ children, className = '', hover = false, title, action }: GlassCardProps) {
   return (
     <div className={`
       relative overflow-hidden
-      bg-white/[0.03] backdrop-blur-xl
-      border border-white/10 rounded-3xl
-      p-6 shadow-2xl
+      dark:bg-white/[0.04] bg-white/60
+      backdrop-blur-xl
+      dark:border-white/10 border-black/[0.06]
+      border rounded-3xl
+      p-6 shadow-xl dark:shadow-2xl
       transition-all duration-300
-      ${hover ? 'hover:bg-white/[0.06] hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(255,255,255,0.05)]' : ''}
+      ${hover ? 'hover:dark:bg-white/[0.07] hover:bg-white/80 hover:scale-[1.01] hover:shadow-2xl cursor-pointer' : ''}
       ${className}
     `}>
-      {title && <h3 className="text-lg font-semibold mb-4">{title}</h3>}
+      {(title || action) && (
+        <div className="flex items-center justify-between mb-4">
+          {title && <h3 className="text-base font-semibold">{title}</h3>}
+          {action && <div className="flex-shrink-0">{action}</div>}
+        </div>
+      )}
       {children}
     </div>
   );
